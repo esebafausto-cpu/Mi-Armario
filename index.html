@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALTA Studio | Curador de Moda 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for luxury editorial contrast -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        alta: {
+                            bg: '#FAFAFA',
+                            card: '#FFFFFF',
+                            ink: '#0F0F0F',
+                            muted: '#6B6B6B',
+                            border: '#E5E5E5',
+                            espresso: '#4A2E20',
+                            burgundy: '#6B1D2B',
+                            navy: '#141B2D',
+                            olive: '#4D563B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #0F0F0F;
+            -webkit-font-smoothing: antialiased;
+        }
+        .editorial-card {
+            background: #FFFFFF;
+            border: 1px solid #E5E5E5;
+            transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .editorial-card:hover {
+            border-color: #0F0F0F;
+            box-shadow: 0 12px 30px -10px rgba(0,0,0,0.06);
+        }
+        .tab-btn.active {
+            background-color: #0F0F0F;
+            color: #FFFFFF;
+            border-color: #0F0F0F;
+        }
+        .swatch-ring {
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for clean aesthetic */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #FAFAFA; }
+        ::-webkit-scrollbar-thumb { background: #D4D4D4; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0F0F0F; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Editorial Header -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-alta-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-4 gap-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-baseline gap-3">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tighter text-alta-ink">ALTA</h1>
+                        <span class="h-5 w-px bg-neutral-300"></span>
+                        <span class="text-xs sm:text-sm font-medium tracking-[0.2em] uppercase text-alta-muted">Studio 2026</span>
+                    </div>
+                    <button id="mobile-fav-badge" onclick="switchTab('favoritos')" class="sm:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-alta-border text-xs font-medium hover:border-black transition">
+                        <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                        <span id="fav-count-mobile">0</span>
+                    </button>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar" aria-label="Navegación principal">
+                    <button onclick="switchTab('estilista')" id="tab-estilista" class="tab-btn active px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-alta-border whitespace-nowrap transition flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        Elegir Outfit de Hoy
+                    </button>
+                    <button onclick="switchTab('semanal')" id="tab-semanal" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-alta-border bg-white text-alta-ink whitespace-nowrap transition flex items-center gap-1.5">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                        Planificador Semanal
+                    </button>
+                    <button onclick="switchTab('paletas')" id="tab-paletas" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-alta-border bg-white text-alta-ink whitespace-nowrap transition flex items-center gap-1.5">
+                        <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+                        Paletas de Color
+                    </button>
+                    <button onclick="switchTab('armario')" id="tab-armario" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-alta-border bg-white text-alta-ink whitespace-nowrap transition flex items-center gap-1.5">
+                        <i data-lucide="shirt" class="w-3.5 h-3.5"></i>
+                        Mi Armario (15)
+                    </button>
+                    <button onclick="switchTab('disenadores')" id="tab-disenadores" class="tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-alta-border bg-white text-alta-ink whitespace-nowrap transition flex items-center gap-1.5">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                        Diseñadores 2026
+                    </button>
+                    <button onclick="switchTab('favoritos')" id="tab-favoritos" class="hidden sm:flex tab-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-alta-border bg-white text-alta-ink whitespace-nowrap transition items-center gap-1.5">
+                        <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                        Guardados (<span id="fav-count">0</span>)
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- Notification Toast -->
+        <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-alta-ink text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 transition-all">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toast-msg">Acción completada</span>
+        </div>
+
+        <!-- TAB 1: ELEGIR OUTFIT DE HOY -->
+        <section id="view-estilista" class="fade-in space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <p class="text-[11px] font-semibold tracking-[0.25em] uppercase text-alta-muted">Curaduría Inteligente · Temporada 2026</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-alta-ink">Tu Estilista Personal Diario</h2>
+                <p class="text-sm text-alta-muted">Combina tus 15 prendas exactas bajo los códigos de Matthieu Blazy, Michael Rider, Louise Trotter y Jonathan Anderson.</p>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="editorial-card rounded-2xl p-5 sm:p-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                    <!-- Day Selector -->
+                    <div class="space-y-1.5">
+                        <label for="select-day" class="text-[11px] font-bold uppercase tracking-wider text-alta-muted flex items-center gap-1.5">
+                            <i data-lucide="sun" class="w-3.5 h-3.5"></i> Día de la Semana
+                        </label>
+                        <select id="select-day" class="w-full rounded-xl border border-alta-border bg-alta-bg px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-black transition">
+                            <option value="Lunes">Lunes</option>
+                            <option value="Martes" selected>Martes</option>
+                            <option value="Miércoles">Miércoles</option>
+                            <option value="Jueves">Jueves</option>
+                            <option value="Viernes">Viernes</option>
+                            <option value="Sábado">Sábado</option>
+                            <option value="Domingo">Domingo</option>
+                        </select>
+                    </div>
+
+                    <!-- Occasion Selector -->
+                    <div class="space-y-1.5">
+                        <label for="select-occasion" class="text-[11px] font-bold uppercase tracking-wider text-alta-muted flex items-center gap-1.5">
+                            <i data-lucide="compass" class="w-3.5 h-3.5"></i> Ocasión
+                        </label>
+                        <select id="select-occasion" class="w-full rounded-xl border border-alta-border bg-alta-bg px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-black transition">
+                            <option value="Casual Diario">Casual Diario</option>
+                            <option value="Salida / Cita">Salida / Cita</option>
+                            <option value="Universidad / Trabajo">Universidad / Trabajo</option>
+                            <option value="Deportivo / Urbano">Deportivo / Urbano</option>
+                            <option value="Noche / Sofisticado">Noche / Sofisticado</option>
+                        </select>
+                    </div>
+
+                    <!-- Designer Inspiration Selector -->
+                    <div class="space-y-1.5">
+                        <label for="select-designer" class="text-[11px] font-bold uppercase tracking-wider text-alta-muted flex items-center gap-1.5">
+                            <i data-lucide="award" class="w-3.5 h-3.5"></i> Inspiración de Diseñador 2026
+                        </label>
+                        <select id="select-designer" class="w-full rounded-xl border border-alta-border bg-alta-bg px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-black transition">
+                            <option value="auto">Auto / Aleatorio Curado</option>
+                            <option value="blazy">Matthieu Blazy — Chanel (Classic Reimagined)</option>
+                            <option value="rider">Michael Rider — Celine (Opulent Daywear)</option>
+                            <option value="trotter">Louise Trotter — Bottega Veneta (Quiet Luxury)</option>
+                            <option value="anderson">Jonathan Anderson — Dior (Sharp Tailoring)</option>
+                            <option value="heritage">Heritage Streetwear (Tommy / Ferrari / Adidas)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Weather & Pinned Pieces Row -->
+                <div class="mt-5 pt-4 border-t border-alta-border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-alta-muted flex items-center gap-1 mr-1">
+                            <i data-lucide="cloud-sun" class="w-3.5 h-3.5"></i> Clima:
+                        </span>
+                        <button type="button" onclick="setWeather('calor')" id="weather-calor" class="weather-btn px-3 py-1.5 rounded-full text-xs font-medium border border-alta-border bg-alta-bg text-alta-ink hover:border-black transition">Calor</button>
+                        <button type="button" onclick="setWeather('templado')" id="weather-templado" class="weather-btn px-3 py-1.5 rounded-full text-xs font-medium border border-black bg-black text-white transition">Templado</button>
+                        <button type="button" onclick="setWeather('frio')" id="weather-frio" class="weather-btn px-3 py-1.5 rounded-full text-xs font-medium border border-alta-border bg-alta-bg text-alta-ink hover:border-black transition">Frío</button>
+                        <button type="button" onclick="setWeather('lluvia')" id="weather-lluvia" class="weather-btn px-3 py-1.5 rounded-full text-xs font-medium border border-alta-border bg-alta-bg text-alta-ink hover:border-black transition">Lluvia</button>
+                    </div>
+                    <div id="pinned-summary" class="flex flex-wrap items-center gap-1.5 text-xs text-alta-muted">
+                        <span>Ninguna pieza fijada</span>
+                    </div>
+                </div>
+
+                <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-alta-border">
+                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" id="toggle-outerwear" checked class="w-4 h-4 rounded border-neutral-300 text-black focus:ring-black accent-black">
+                        <span class="text-xs sm:text-sm font-medium text-alta-ink">Incluir chaqueta / capa superior (clima fresco o estilismo en capas)</span>
+                    </label>
+
+                    <button onclick="generateDailyOutfit()" class="w-full sm:w-auto px-7 py-3 rounded-full bg-alta-ink text-white text-sm font-semibold tracking-wide hover:bg-neutral-800 active:scale-[0.99] transition flex items-center justify-center gap-2 shadow-sm">
+                        <i data-lucide="wand-2" class="w-4 h-4"></i>
+                        Generar Look de Hoy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Generated Outfit Editorial Result -->
+            <div id="daily-outfit-container" class="editorial-card rounded-3xl overflow-hidden shadow-sm">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- TAB 2: PLANIFICADOR SEMANAL -->
+        <section id="view-semanal" class="hidden fade-in space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-alta-border pb-6">
+                <div class="space-y-1.5">
+                    <p class="text-[11px] font-semibold tracking-[0.25em] uppercase text-alta-muted">Rotación Inteligente</p>
+                    <h2 class="font-serif text-3xl font-semibold text-alta-ink">Planificador Semanal</h2>
+                    <p class="text-sm text-alta-muted">Una semana completa equilibrando tus 15 prendas para que nada se sienta repetitivo.</p>
+                </div>
+                <button onclick="generateWeeklyPlan()" class="px-5 py-2.5 rounded-full bg-alta-ink text-white text-xs sm:text-sm font-semibold hover:bg-neutral-800 transition flex items-center justify-center gap-2">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    Regenerar Semana Completa
+                </button>
+            </div>
+
+            <div id="weekly-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- TAB 2.5: PALETAS DE COLOR (COLOR STUDIO) -->
+        <section id="view-paletas" class="hidden fade-in space-y-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-alta-border pb-6">
+                <div class="space-y-1.5">
+                    <p class="text-[11px] font-semibold tracking-[0.25em] uppercase text-alta-muted">Color Studio · Teoría del Color Profesional</p>
+                    <h2 class="font-serif text-3xl font-semibold text-alta-ink">Paletas de Color</h2>
+                    <p class="text-sm text-alta-muted max-w-2xl">Combinaciones armadas exclusivamente por armonía cromática (regla 60-30-10, complementarios, análogos y neutros) integrando tus 15 prendas.</p>
+                </div>
+                <div id="color-coverage-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold whitespace-nowrap">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Cobertura: 15/15 prendas (100%)</span>
+                </div>
+            </div>
+
+            <!-- Interactive Color Lab -->
+            <div class="editorial-card rounded-3xl p-6 sm:p-8 space-y-6 bg-white">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-alta-border pb-4">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-alta-muted">Herramienta Interactiva</span>
+                        <h3 class="font-serif text-2xl font-semibold text-alta-ink">Laboratorio de Color</h3>
+                        <p class="text-xs sm:text-sm text-alta-muted mt-0.5">Selecciona cualquier prenda de tu armario como pieza base y descubre sus mejores parejas cromáticas según reglas de diseñador.</p>
+                    </div>
+                </div>
+
+                <!-- Base Piece Selector -->
+                <div class="space-y-2.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-alta-muted">1. Elige tu pieza base:</span>
+                    <div id="color-lab-selector" class="flex flex-wrap gap-2">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Color Lab Results -->
+                <div id="color-lab-results" class="pt-4 border-t border-alta-border">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Curated 100% Coverage Color Palettes -->
+            <div class="space-y-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-alta-muted">Colección Curada</span>
+                        <h3 class="font-serif text-2xl font-semibold text-alta-ink">5 Paletas Maestras (Armario Completo)</h3>
+                    </div>
+                </div>
+                <div id="curated-palettes-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: MI ARMARIO ALTA (15) -->
+        <section id="view-armario" class="hidden fade-in space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-alta-border pb-6">
+                <div class="space-y-1.5">
+                    <p class="text-[11px] font-semibold tracking-[0.25em] uppercase text-alta-muted">Inventario Oficial</p>
+                    <h2 class="font-serif text-3xl font-semibold text-alta-ink">Mi Armario ALTA</h2>
+                    <p class="text-sm text-alta-muted">Tus 15 piezas catalogadas con su alineación a las tendencias clave de 2026.</p>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="filterWardrobe('Todos')" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-medium border border-black bg-black text-white transition">Todos (15)</button>
+                    <button onclick="filterWardrobe('Tops')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-alta-border bg-white text-alta-ink hover:border-black transition">Superiores (6)</button>
+                    <button onclick="filterWardrobe('Outerwear')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-alta-border bg-white text-alta-ink hover:border-black transition">Abrigos (2)</button>
+                    <button onclick="filterWardrobe('Bottoms')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-alta-border bg-white text-alta-ink hover:border-black transition">Pantalones (3)</button>
+                    <button onclick="filterWardrobe('Footwear')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-alta-border bg-white text-alta-ink hover:border-black transition">Calzado (4)</button>
+                </div>
+            </div>
+
+            <div id="wardrobe-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- TAB 4: GUÍA DE DISEÑADORES 2026 -->
+        <section id="view-disenadores" class="hidden fade-in space-y-8">
+            <div class="border-b border-alta-border pb-6 space-y-1.5">
+                <p class="text-[11px] font-semibold tracking-[0.25em] uppercase text-alta-muted">Referencia Editorial</p>
+                <h2 class="font-serif text-3xl font-semibold text-alta-ink">Guía de Diseñadores &amp; Tendencias 2026</h2>
+                <p class="text-sm text-alta-muted max-w-3xl">Las mentes creativas que definen la silueta contemporánea este año y cómo traducir sus códigos directamente a tu armario ALTA.</p>
+            </div>
+
+            <!-- Macro Trends Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="editorial-card rounded-2xl p-5 bg-white">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-alta-espresso">Tendencia 01</span>
+                    <h3 class="font-serif text-lg font-semibold mt-1">Opulent Daywear</h3>
+                    <p class="text-xs text-alta-muted mt-1.5 leading-relaxed">Prendas cotidianas elevadas mediante texturas ricas como el cuero café y la sastrería relajada para el día a día.</p>
+                </div>
+                <div class="editorial-card rounded-2xl p-5 bg-white">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-alta-navy">Tendencia 02</span>
+                    <h3 class="font-serif text-lg font-semibold mt-1">Brut / Raw Denim</h3>
+                    <p class="text-xs text-alta-muted mt-1.5 leading-relaxed">Vuelta al jean azul de corte recto clásico y sin artificios, combinado con básicos limpios y botas o cuero.</p>
+                </div>
+                <div class="editorial-card rounded-2xl p-5 bg-white">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-alta-olive">Tendencia 03</span>
+                    <h3 class="font-serif text-lg font-semibold mt-1">Urban Minimalism</h3>
+                    <p class="text-xs text-alta-muted mt-1.5 leading-relaxed">Siluetas depuradas en negro, blanco y tonos tierra (oliva, topo, espresso) donde la proporción es la protagonista.</p>
+                </div>
+                <div class="editorial-card rounded-2xl p-5 bg-white">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-alta-burgundy">Tendencia 04</span>
+                    <h3 class="font-serif text-lg font-semibold mt-1">Heritage Sportswear</h3>
+                    <p class="text-xs text-alta-muted mt-1.5 leading-relaxed">Mezcla de piezas deportivas icónicas (Tommy, Ferrari, Adidas, Reebok) con códigos clásicos y limpios.</p>
+                </div>
+            </div>
+
+            <!-- Designers Cards -->
+            <div id="designers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- TAB 5: FAVORITOS / GUARDADOS -->
+        <section id="view-favoritos" class="hidden fade-in space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-alta-border pb-6">
+                <div class="space-y-1.5">
+                    <p class="text-[11px] font-semibold tracking-[0.25em] uppercase text-alta-muted">Archivo Personal</p>
+                    <h2 class="font-serif text-3xl font-semibold text-alta-ink">Outfits Guardados</h2>
+                    <p class="text-sm text-alta-muted">Tus combinaciones favoritas guardadas localmente en tu dispositivo.</p>
+                </div>
+                <button onclick="clearFavorites()" class="px-4 py-2 rounded-full border border-alta-border text-xs font-medium text-neutral-600 hover:border-red-600 hover:text-red-600 transition">
+                    Limpiar Guardados
+                </button>
+            </div>
+
+            <div id="favorites-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-alta-border bg-white py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-alta-muted">
+            <div class="flex items-center gap-2">
+                <span class="font-extrabold text-alta-ink tracking-tight">ALTA</span>
+                <span>·</span>
+                <span>Studio Curador de Moda 2026</span>
+            </div>
+            <p>15 Prendas · Estética Editorial Minimalista</p>
+        </div>
+    </footer>
+
+    <!-- Hidden file input for uploading real garment photos -->
+    <input type="file" id="global-photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+
+    <script>
+        // ==========================================
+        // 1. DATA: EXACT 15 WARDROBE ITEMS
+        // ==========================================
+        const wardrobe = [
+            // TOPS (6)
+            {
+                id: 'top_polo_bicolor',
+                name: 'Camiseta tipo polo bicolor roja/azul marino con franja blanca',
+                shortName: 'Polo Bicolor Roja/Marino',
+                brand: 'ALTA Sport',
+                category: 'Tops',
+                categoryLabel: 'Superior',
+                colors: ['#C81D25', '#141B2D', '#FFFFFF'],
+                colorNames: 'Rojo, Azul Marino, Blanco',
+                trend: 'Elevated Heritage Sportswear',
+                vibe: ['heritage', 'blazy'],
+                occasions: ['Casual Diario', 'Deportivo / Urbano', 'Universidad / Trabajo'],
+                icon: 'shirt',
+                tip: 'Llévala con el botón superior abierto y combínala con un pantalón recto para equilibrar el bloque de color.'
+            },
+            {
+                id: 'top_basic_black',
+                name: 'Camiseta básica negra cuello redondo',
+                shortName: 'Camiseta Básica Negra',
+                brand: 'ALTA Essential',
+                category: 'Tops',
+                categoryLabel: 'Superior',
+                colors: ['#111111'],
+                colorNames: 'Negro',
+                trend: 'Urban Minimalism',
+                vibe: ['trotter', 'rider', 'anderson', 'blazy'],
+                occasions: ['Casual Diario', 'Salida / Cita', 'Universidad / Trabajo', 'Noche / Sofisticado'],
+                icon: 'shirt',
+                tip: 'Ideal para hacer un ligero tuck frontal en el pantalón y dejar visible la hebilla o línea de la cintura.'
+            },
+            {
+                id: 'top_sweatshirt_tommy',
+                name: 'Sudadera / buzo rojo y azul marino con franjas blancas',
+                shortName: 'Sudadera Tommy Rojo/Marino',
+                brand: 'Tommy Hilfiger',
+                category: 'Tops',
+                categoryLabel: 'Superior',
+                colors: ['#C41E22', '#121C33', '#FFFFFF'],
+                colorNames: 'Rojo, Azul Marino, Blanco',
+                trend: 'Elevated Heritage Sportswear',
+                vibe: ['heritage', 'rider'],
+                occasions: ['Casual Diario', 'Deportivo / Urbano', 'Universidad / Trabajo'],
+                icon: 'layers',
+                tip: 'Sube ligeramente las mangas hasta el antebrazo para dar un aire más relajado y editorial.'
+            },
+            {
+                id: 'top_shirt_zara',
+                name: 'Camisa blanca manga larga con detalle vertical oscuro',
+                shortName: 'Camisa Blanca Detalle Oscuro',
+                brand: 'Zara',
+                category: 'Tops',
+                categoryLabel: 'Superior',
+                colors: ['#FFFFFF', '#231F20'],
+                colorNames: 'Blanco, Negro/Vino',
+                trend: 'Sharp Tailoring',
+                vibe: ['anderson', 'blazy', 'trotter'],
+                occasions: ['Salida / Cita', 'Universidad / Trabajo', 'Noche / Sofisticado'],
+                icon: 'shirt',
+                tip: 'Úsala por dentro en el pantalón café o con un doblez pulcro en los puños para resaltar la línea vertical.'
+            },
+            {
+                id: 'top_shirt_sky',
+                name: 'Camisa azul celeste claro de manga larga con micro-estampado',
+                shortName: 'Camisa Celeste Micro-Estampado',
+                brand: 'ALTA',
+                category: 'Tops',
+                categoryLabel: 'Superior',
+                colors: ['#B2EBF2', '#80DEEA'],
+                colorNames: 'Celeste Claro',
+                trend: 'Classic Reimagined',
+                vibe: ['blazy', 'anderson', 'trotter'],
+                occasions: ['Casual Diario', 'Universidad / Trabajo', 'Salida / Cita'],
+                icon: 'shirt',
+                tip: 'Combina espectacular con tonos tierra (café y oliva). Deja los dos primeros botones desabrochados.'
+            },
+            {
+                id: 'top_polo_ferrari',
+                name: 'Polo negra y vino/burdeos con rayas blancas en el pecho',
+                shortName: 'Polo Negra & Burdeos',
+                brand: 'Ferrari',
+                category: 'Tops',
+                categoryLabel: 'Superior',
+                colors: ['#141414', '#6B1D2B', '#FFFFFF'],
+                colorNames: 'Negro, Vino/Burdeos, Blanco',
+                trend: 'Rich Earth/Red/Navy Tones',
+                vibe: ['heritage', 'rider', 'anderson'],
+                occasions: ['Casual Diario', 'Salida / Cita', 'Noche / Sofisticado', 'Deportivo / Urbano'],
+                icon: 'shirt',
+                tip: 'El tono vino/burdeos eleva el look inmediatamente; va perfecto con denim azul clásico o pantalón negro/café.'
+            },
+
+            // OUTERWEAR (2)
+            {
+                id: 'outer_bomber_giii',
+                name: 'Chaqueta de cuero café estilo bomber con bolsillos de solapa',
+                shortName: 'Bomber Cuero Bolsillos (G III)',
+                brand: 'G III',
+                category: 'Outerwear',
+                categoryLabel: 'Abrigo',
+                colors: ['#5A3523', '#3D2316'],
+                colorNames: 'Café Espresso',
+                trend: 'Opulent Daywear',
+                vibe: ['rider', 'blazy', 'heritage'],
+                occasions: ['Salida / Cita', 'Noche / Sofisticado', 'Casual Diario', 'Universidad / Trabajo'],
+                icon: 'shield',
+                tip: 'Úsala abierta sobre una camiseta negra o camisa blanca para crear capas con profundidad de textura.'
+            },
+            {
+                id: 'outer_bomber_ana',
+                name: 'Chaqueta de cuero café estilo bomber minimalista',
+                shortName: 'Bomber Cuero Minimalista (ANA)',
+                brand: 'ANA',
+                category: 'Outerwear',
+                categoryLabel: 'Abrigo',
+                colors: ['#633A26', '#2B1B12'],
+                colorNames: 'Café Cacao',
+                trend: 'Quiet Luxury',
+                vibe: ['trotter', 'anderson', 'rider'],
+                occasions: ['Salida / Cita', 'Noche / Sofisticado', 'Universidad / Trabajo', 'Casual Diario'],
+                icon: 'shield',
+                tip: 'Por sus líneas limpias sin solapas, es la pieza ideal para combinar con camisas de cuello estructurado.'
+            },
+
+            // BOTTOMS (3)
+            {
+                id: 'bot_brown_pants',
+                name: 'Pantalón recto café',
+                shortName: 'Pantalón Recto Café',
+                brand: 'Old Navy',
+                category: 'Bottoms',
+                categoryLabel: 'Pantalón',
+                colors: ['#5C3D2E'],
+                colorNames: 'Café Tierra',
+                trend: 'Rich Earth Tones',
+                vibe: ['trotter', 'blazy', 'rider', 'anderson'],
+                occasions: ['Casual Diario', 'Salida / Cita', 'Universidad / Trabajo', 'Noche / Sofisticado'],
+                icon: 'scissors',
+                tip: 'Crear un look monocromático en café (pantalón + chaqueta de cuero + botas) es pura tendencia 2026.'
+            },
+            {
+                id: 'bot_adidas_jogger',
+                name: 'Pantalón deportivo / jogger beige/topo con franjas negras laterales',
+                shortName: 'Jogger Beige/Topo Franjas',
+                brand: 'Adidas',
+                category: 'Bottoms',
+                categoryLabel: 'Pantalón',
+                colors: ['#9A9081', '#141414'],
+                colorNames: 'Beige/Topo, Negro',
+                trend: 'Elevated Heritage Sportswear',
+                vibe: ['heritage', 'trotter', 'anderson'],
+                occasions: ['Casual Diario', 'Deportivo / Urbano'],
+                icon: 'scissors',
+                tip: 'Atrévete al contraste "High-Low": úsalo con una camisa blanca o chaqueta de cuero café para un look digno de pasarela.'
+            },
+            {
+                id: 'bot_blue_jeans',
+                name: 'Jean azul clásico de corte recto',
+                shortName: 'Jean Azul Recto',
+                brand: 'ALTA Denim',
+                category: 'Bottoms',
+                categoryLabel: 'Pantalón',
+                colors: ['#4C719C', '#345276'],
+                colorNames: 'Azul Denim Medio',
+                trend: 'Raw / Brut Denim',
+                vibe: ['blazy', 'rider', 'heritage', 'trotter'],
+                occasions: ['Casual Diario', 'Salida / Cita', 'Universidad / Trabajo', 'Deportivo / Urbano'],
+                icon: 'scissors',
+                tip: 'Un solo doblez limpio en la basta luce increíble tanto con las botas Harley-Davidson como con las Vans.'
+            },
+
+            // FOOTWEAR (4)
+            {
+                id: 'foot_olive_sneakers',
+                name: 'Zapatillas deportivas/casuales verde oliva y beige',
+                shortName: 'Zapatillas Oliva & Beige',
+                brand: 'ALTA',
+                category: 'Footwear',
+                categoryLabel: 'Calzado',
+                colors: ['#4D563B', '#CFC7B8', '#8B5A2B'],
+                colorNames: 'Verde Oliva, Beige, Café',
+                trend: 'Urban Minimalism',
+                vibe: ['trotter', 'blazy'],
+                occasions: ['Casual Diario', 'Universidad / Trabajo', 'Deportivo / Urbano'],
+                icon: 'footprints',
+                tip: 'Sus tonos tierra se conectan naturalmente con el pantalón café Old Navy y la camisa celeste.'
+            },
+            {
+                id: 'foot_reebok_grey',
+                name: 'Zapatillas deportivas grises de malla',
+                shortName: 'Zapatillas Grises Malla',
+                brand: 'Reebok',
+                category: 'Footwear',
+                categoryLabel: 'Calzado',
+                colors: ['#8A8D91', '#D4CFC7'],
+                colorNames: 'Gris, Crema',
+                trend: 'Elevated Heritage Sportswear',
+                vibe: ['heritage', 'anderson'],
+                occasions: ['Deportivo / Urbano', 'Casual Diario'],
+                icon: 'footprints',
+                tip: 'Aportan ligereza técnica y son la pareja ideal para el jogger Adidas topo o la sudadera Tommy.'
+            },
+            {
+                id: 'foot_vans_black',
+                name: 'Zapatillas urbanas negras con franja blanca',
+                shortName: 'Zapatillas Urbanas Negras',
+                brand: 'Vans',
+                category: 'Footwear',
+                categoryLabel: 'Calzado',
+                colors: ['#141414', '#FFFFFF'],
+                colorNames: 'Negro, Blanco',
+                trend: 'Urban Minimalism',
+                vibe: ['rider', 'heritage', 'trotter'],
+                occasions: ['Casual Diario', 'Salida / Cita', 'Universidad / Trabajo', 'Deportivo / Urbano'],
+                icon: 'footprints',
+                tip: 'Anclan cualquier outfit con negro arriba (camiseta básica o polo Ferrari) para un equilibrio visual perfecto.'
+            },
+            {
+                id: 'foot_harley_boots',
+                name: 'Botas de cuero café con hebilla',
+                shortName: 'Botas Cuero Café Hebilla',
+                brand: 'Harley-Davidson',
+                category: 'Footwear',
+                categoryLabel: 'Calzado',
+                colors: ['#3B2219', '#8C7A6B'],
+                colorNames: 'Café Oscuro, Hebilla Plata',
+                trend: 'Opulent Daywear',
+                vibe: ['rider', 'anderson', 'blazy'],
+                occasions: ['Salida / Cita', 'Noche / Sofisticado', 'Universidad / Trabajo'],
+                icon: 'footprints',
+                tip: 'Deja caer la bota del pantalón recto suavemente sobre el empeine para destacar el detalle de la hebilla.'
+            }
+        ];
+
+        // ==========================================
+        // 2. DATA: 2026 DESIGNERS GUIDE
+        // ==========================================
+        const designers = [
+            {
+                id: 'blazy',
+                name: 'Matthieu Blazy',
+                house: 'Chanel',
+                code: 'Classic Reimagined',
+                palette: ['#FFFFFF', '#141B2D', '#5C3D2E'],
+                description: 'Reinterpreta los códigos clásicos con ligereza contemporánea y materiales nobles que parecen cotidianos pero tienen una factura impecable.',
+                howToApply: 'Combina tu camisa blanca Zara o la celeste ALTA con el jean azul recto y botas o zapatillas oliva para un aire pulcro sin rigidez.'
+            },
+            {
+                id: 'rider',
+                name: 'Michael Rider',
+                house: 'Celine',
+                code: 'Opulent Daywear',
+                palette: ['#4A2E20', '#111111', '#4C719C'],
+                description: 'Rescata el glamour pragmático para el día a día: chaquetas de cuero con carácter, denim recto impecable y una actitud segura y sin esfuerzo.',
+                howToApply: 'Tu bomber de cuero café G III sobre la camiseta básica negra, jean azul recto y las botas Harley-Davidson.'
+            },
+            {
+                id: 'trotter',
+                name: 'Louise Trotter',
+                house: 'Bottega Veneta',
+                code: 'Quiet Luxury',
+                palette: ['#5C3D2E', '#4D563B', '#9A9081'],
+                description: 'Sastrería fluida, paletas monocromáticas en tonos tierra y minimalismo táctil donde la calidad del cuero y la caída de la tela hablan por sí solas.',
+                howToApply: 'Une la bomber minimalista ANA con el pantalón recto café Old Navy y las zapatillas verde oliva/beige.'
+            },
+            {
+                id: 'anderson',
+                name: 'Jonathan Anderson',
+                house: 'Dior',
+                code: 'Sharp Tailoring',
+                palette: ['#FFFFFF', '#141414', '#6B1D2B'],
+                description: 'Juega con las líneas verticales, proporciones inteligentes y la tensión entre lo clásico y lo subversivo con un toque intelectual.',
+                howToApply: 'La camisa blanca con detalle vertical de Zara metida en el pantalón café o el contraste con el jogger Adidas topo.'
+            },
+            {
+                id: 'klausner',
+                name: 'Julian Klausner',
+                house: 'Dries Van Noten',
+                code: 'Rich Earth & Red Tones',
+                palette: ['#6B1D2B', '#C81D25', '#4D563B'],
+                description: 'Celebración del color con sofistificación: burdeos profundos, rojos vibrantes y azules marinos integrados con texturas ricas.',
+                howToApply: 'Protagoniza el look con la polo negra/burdeos Ferrari o la sudadera Tommy combinada con tonos tierra.'
+            },
+            {
+                id: 'vitale',
+                name: 'Dario Vitale',
+                house: 'Versace',
+                code: 'Elevated Heritage Sportswear',
+                palette: ['#141B2D', '#C41E22', '#FFFFFF'],
+                description: 'Eleva la nostalgia deportiva de archivo hacia una silueta urbana de lujo con bloques de color audaces y líneas limpias.',
+                howToApply: 'Combina la polo bicolor ALTA Sport o el buzo Tommy con el jogger Adidas y zapatillas Reebok grises o Vans.'
+            }
+        ];
+
+        const designerNamesMap = {
+            blazy: 'Matthieu Blazy — Chanel (Classic Reimagined)',
+            rider: 'Michael Rider — Celine (Opulent Daywear)',
+            trotter: 'Louise Trotter — Bottega Veneta (Quiet Luxury)',
+            anderson: 'Jonathan Anderson — Dior (Sharp Tailoring)',
+            heritage: 'Heritage Streetwear (Tommy / Ferrari / Adidas)'
+        };
+
+        // ==========================================
+        // 3. STATE & STORAGE
+        // ==========================================
+        let currentOutfit = null;
+        let favorites = JSON.parse(localStorage.getItem('alta_studio_favs') || '[]');
+        let customPhotos = JSON.parse(localStorage.getItem('alta_studio_photos') || '{}');
+        let wearHistory = JSON.parse(localStorage.getItem('alta_studio_wear_history') || '{}');
+        let currentWeather = 'templado';
+        let pinnedPieces = { top: null, outer: null, bottom: null, shoe: null };
+        let pendingPhotoItemId = null;
+        let weeklyPlan = [];
+
+        // ==========================================
+        // 3.5 VISUAL FLAT-LAY SVG ILLUSTRATIONS (15)
+        // ==========================================
+        const garmentSVGs = {
+            // 1. Pantalón café recto (Old Navy)
+            bot_brown_pants: `<svg viewBox="0 0 120 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 14 L88 14 L92 128 L66 128 L60 52 L54 128 L28 128 Z" fill="#5C3D2E" stroke="#3B251B" stroke-width="1.5" stroke-linejoin="round"/>
+                <rect x="32" y="14" width="56" height="9" rx="1" fill="#4E3225" stroke="#3B251B" stroke-width="1.2"/>
+                <line x1="60" y1="23" x2="60" y2="52" stroke="#3B251B" stroke-width="1.5"/>
+                <circle cx="60" cy="18.5" r="2" fill="#D1D5DB" stroke="#6B7280" stroke-width="0.6"/>
+                <path d="M32 28 Q43 32 45 23" fill="none" stroke="#3B251B" stroke-width="1.2"/>
+                <path d="M88 28 Q77 32 75 23" fill="none" stroke="#3B251B" stroke-width="1.2"/>
+                <rect x="37" y="29" width="7" height="5" rx="0.8" fill="none" stroke="#3B251B" stroke-width="0.9"/>
+                <rect x="44" y="14" width="2.2" height="9" fill="#432A1F"/>
+                <rect x="74" y="14" width="2.2" height="9" fill="#432A1F"/>
+                <line x1="30" y1="123" x2="54" y2="123" stroke="#3B251B" stroke-width="1" stroke-dasharray="2,2"/>
+                <line x1="66" y1="123" x2="90" y2="123" stroke="#3B251B" stroke-width="1" stroke-dasharray="2,2"/>
+            </svg>`,
+
+            // 2. Polo bicolor roja y azul marino con franja blanca vertical
+            top_polo_bicolor: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M34 22 L12 42 L25 56 L36 44 L36 106 L84 106 L84 44 L95 56 L108 42 L86 22 L70 16 L50 16 Z" fill="#141B2D" stroke="#0B0F1A" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M34 22 L12 42 L25 56 L36 44 L36 106 L60 106 L60 16 L50 16 Z" fill="#C81D25" stroke="#8C1319" stroke-width="1" stroke-linejoin="round"/>
+                <rect x="57" y="22" width="6" height="84" fill="#FFFFFF"/>
+                <path d="M46 16 L60 28 L52 34 L40 22 Z" fill="#C81D25" stroke="#8C1319" stroke-width="1"/>
+                <path d="M74 16 L60 28 L68 34 L80 22 Z" fill="#C81D25" stroke="#8C1319" stroke-width="1"/>
+                <rect x="57.5" y="26" width="5" height="22" fill="#9E161D" stroke="#700E13" stroke-width="0.6"/>
+                <circle cx="60" cy="33" r="1.2" fill="#FFFFFF"/>
+                <circle cx="60" cy="41" r="1.2" fill="#FFFFFF"/>
+                <circle cx="72" cy="48" r="4.5" fill="#1E293B" stroke="#FBBF24" stroke-width="0.9"/>
+                <path d="M72 45 L72 51 M69.5 48 L74.5 48" stroke="#FBBF24" stroke-width="0.8"/>
+            </svg>`,
+
+            // 3. Zapatillas verde oliva y beige
+            foot_olive_sneakers: `<svg viewBox="0 0 130 90" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(8, 12)">
+                    <path d="M12 48 Q10 26 24 18 L40 24 Q55 32 76 34 Q102 36 106 48 L104 56 L12 56 Z" fill="#4D563B" stroke="#2F3523" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M12 48 Q10 34 18 24 L26 26 L22 48 Z" fill="#8B5A2B"/>
+                    <path d="M40 24 Q52 28 60 36 L48 48 L22 48 L28 32 Z" fill="#CFC7B8" stroke="#9E9585" stroke-width="0.8"/>
+                    <path d="M80 35 Q102 36 106 48 L88 48 Q84 40 80 35 Z" fill="#CFC7B8"/>
+                    <path d="M10 52 L106 52 L104 60 L12 60 Z" fill="#F3EFE6" stroke="#D4CFC7" stroke-width="1"/>
+                    <line x1="42" y1="26" x2="52" y2="33" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="48" y1="30" x2="58" y2="37" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="55" y1="34" x2="65" y2="40" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                </g>
+            </svg>`,
+
+            // 4. Camiseta básica negra cuello redondo
+            top_basic_black: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M34 22 L12 42 L25 56 L36 44 L36 106 L84 106 L84 44 L95 56 L108 42 L86 22 L72 17 Q60 28 48 17 Z" fill="#18181B" stroke="#09090B" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M48 17 Q60 28 72 17" fill="none" stroke="#3F3F46" stroke-width="2.2"/>
+                <line x1="36" y1="100" x2="84" y2="100" stroke="#27272A" stroke-width="1"/>
+                <path d="M45 30 Q60 34 75 30" fill="none" stroke="#27272A" stroke-width="0.8" opacity="0.6"/>
+            </svg>`,
+
+            // 5. Sudadera / buzo rojo y azul marino (Tommy Hilfiger)
+            top_sweatshirt_tommy: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M34 22 L8 58 L20 66 L36 46 L36 104 L84 104 L84 46 L100 66 L112 58 L86 22 L72 17 Q60 25 48 17 Z" fill="#121C33" stroke="#0A101E" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M34 22 L19 42 L36 46 L84 46 L101 42 L86 22 L72 17 Q60 25 48 17 Z" fill="#C41E22"/>
+                <rect x="36" y="42" width="48" height="4" fill="#FFFFFF"/>
+                <rect x="17" y="41" width="16" height="3.5" transform="rotate(36 25 43)" fill="#FFFFFF"/>
+                <rect x="87" y="41" width="16" height="3.5" transform="rotate(-36 95 43)" fill="#FFFFFF"/>
+                <rect x="36" y="97" width="48" height="7" fill="#0E1526" stroke="#0A101E" stroke-width="0.8"/>
+                <rect x="54" y="31" width="12" height="3.5" fill="#FFFFFF"/>
+                <rect x="54" y="31" width="6" height="3.5" fill="#121C33"/>
+                <rect x="60" y="31" width="6" height="3.5" fill="#C41E22"/>
+            </svg>`,
+
+            // 6. Chaqueta de cuero café estilo bomber (G III) con bolsillos de solapa
+            outer_bomber_giii: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M34 22 L10 56 L22 65 L35 45 L35 102 L85 102 L85 45 L98 65 L110 56 L86 22 L70 16 L50 16 Z" fill="#5A3523" stroke="#2B180F" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M46 16 L60 29 L52 34 L38 22 Z" fill="#4A2B1C" stroke="#2B180F" stroke-width="1.2"/>
+                <path d="M74 16 L60 29 L68 34 L82 22 Z" fill="#4A2B1C" stroke="#2B180F" stroke-width="1.2"/>
+                <line x1="60" y1="29" x2="60" y2="95" stroke="#B0B5BA" stroke-width="2"/>
+                <rect x="35" y="95" width="50" height="7" fill="#3D2316" stroke="#2B180F" stroke-width="1"/>
+                <rect x="41" y="64" width="15" height="19" rx="1" fill="#4F2E1E" stroke="#2B180F" stroke-width="1.1"/>
+                <path d="M41 64 L56 64 L56 70 L48.5 73 L41 70 Z" fill="#683D29" stroke="#2B180F" stroke-width="1"/>
+                <rect x="64" y="64" width="15" height="19" rx="1" fill="#4F2E1E" stroke="#2B180F" stroke-width="1.1"/>
+                <path d="M64 64 L79 64 L79 70 L71.5 73 L64 70 Z" fill="#683D29" stroke="#2B180F" stroke-width="1"/>
+                <path d="M10 56 L22 65 L25 60 L13 51 Z" fill="#3D2316"/>
+                <path d="M110 56 L98 65 L95 60 L107 51 Z" fill="#3D2316"/>
+            </svg>`,
+
+            // 7. Jogger beige/topo con franjas negras laterales (Adidas)
+            bot_adidas_jogger: `<svg viewBox="0 0 120 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 14 L88 14 L92 128 L66 128 L60 52 L54 128 L28 128 Z" fill="#9A9081" stroke="#6E665B" stroke-width="1.4" stroke-linejoin="round"/>
+                <rect x="32" y="14" width="56" height="9" rx="1" fill="#8C8375" stroke="#6E665B" stroke-width="1.2"/>
+                <line x1="60" y1="23" x2="60" y2="52" stroke="#6E665B" stroke-width="1.2"/>
+                <line x1="31" y1="23" x2="29" y2="128" stroke="#141414" stroke-width="1.5"/>
+                <line x1="33.5" y1="23" x2="31.5" y2="128" stroke="#141414" stroke-width="1.5"/>
+                <line x1="36" y1="23" x2="34" y2="128" stroke="#141414" stroke-width="1.5"/>
+                <line x1="89" y1="23" x2="91" y2="128" stroke="#141414" stroke-width="1.5"/>
+                <line x1="86.5" y1="23" x2="88.5" y2="128" stroke="#141414" stroke-width="1.5"/>
+                <line x1="84" y1="23" x2="86" y2="128" stroke="#141414" stroke-width="1.5"/>
+            </svg>`,
+
+            // 8. Camisa blanca manga larga con línea vertical oscura (Zara)
+            top_shirt_zara: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M34 22 L8 60 L20 68 L36 46 L36 108 L84 108 L84 46 L100 68 L112 60 L86 22 L70 16 L50 16 Z" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M46 16 L60 28 L52 33 L39 22 Z" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.2"/>
+                <path d="M74 16 L60 28 L68 33 L81 22 Z" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.2"/>
+                <rect x="58" y="28" width="2" height="80" fill="#18181B"/>
+                <rect x="60" y="28" width="1.6" height="80" fill="#6B1D2B"/>
+                <circle cx="59.8" cy="40" r="1" fill="#E5E7EB"/>
+                <circle cx="59.8" cy="54" r="1" fill="#E5E7EB"/>
+                <circle cx="59.8" cy="68" r="1" fill="#E5E7EB"/>
+                <circle cx="59.8" cy="82" r="1" fill="#E5E7EB"/>
+                <circle cx="59.8" cy="96" r="1" fill="#E5E7EB"/>
+            </svg>`,
+
+            // 9. Jean azul clásico corte recto
+            bot_blue_jeans: `<svg viewBox="0 0 120 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 14 L88 14 L92 128 L66 128 L60 52 L54 128 L28 128 Z" fill="#4C719C" stroke="#2B4666" stroke-width="1.5" stroke-linejoin="round"/>
+                <rect x="32" y="14" width="56" height="9" rx="1" fill="#3E6087" stroke="#2B4666" stroke-width="1.2"/>
+                <ellipse cx="45" cy="70" rx="8" ry="26" fill="#678DB8" opacity="0.35"/>
+                <ellipse cx="75" cy="70" rx="8" ry="26" fill="#678DB8" opacity="0.35"/>
+                <line x1="60" y1="23" x2="60" y2="52" stroke="#2B4666" stroke-width="1.5"/>
+                <circle cx="60" cy="18.5" r="2" fill="#D4AF37" stroke="#7A5F12" stroke-width="0.6"/>
+                <path d="M32 28 Q43 32 45 23" fill="none" stroke="#2B4666" stroke-width="1.2"/>
+                <path d="M88 28 Q77 32 75 23" fill="none" stroke="#2B4666" stroke-width="1.2"/>
+                <line x1="30" y1="123" x2="54" y2="123" stroke="#E0B85C" stroke-width="1" stroke-dasharray="2,2"/>
+                <line x1="66" y1="123" x2="90" y2="123" stroke="#E0B85C" stroke-width="1" stroke-dasharray="2,2"/>
+            </svg>`,
+
+            // 10. Zapatillas grises de malla (Reebok)
+            foot_reebok_grey: `<svg viewBox="0 0 130 90" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(8, 12)">
+                    <path d="M12 48 Q10 26 24 18 L40 24 Q55 32 76 34 Q102 36 106 48 L104 56 L12 56 Z" fill="#8A8D91" stroke="#5B5E62" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M40 26 L70 36 L66 48 L30 48 Z" fill="#A0A3A7" opacity="0.6"/>
+                    <path d="M42 36 L58 46 M50 32 L66 42" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M10 51 L106 51 L104 60 L12 60 Z" fill="#E5E0D8" stroke="#C5BEB4" stroke-width="1"/>
+                    <line x1="42" y1="26" x2="52" y2="33" stroke="#D1D5DB" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="49" y1="30" x2="59" y2="37" stroke="#D1D5DB" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="56" y1="34" x2="66" y2="40" stroke="#D1D5DB" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+            </svg>`,
+
+            // 11. Camisa celeste claro con micro-estampado y bolsillo
+            top_shirt_sky: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="skyDots" width="6" height="6" patternUnits="userSpaceOnUse">
+                        <circle cx="3" cy="3" r="0.7" fill="#5CA4B3"/>
+                    </pattern>
+                </defs>
+                <path d="M34 22 L8 60 L20 68 L36 46 L36 108 L84 108 L84 46 L100 68 L112 60 L86 22 L70 16 L50 16 Z" fill="#B2EBF2" stroke="#78C2CC" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M34 22 L8 60 L20 68 L36 46 L36 108 L84 108 L84 46 L100 68 L112 60 L86 22 L70 16 L50 16 Z" fill="url(#skyDots)"/>
+                <path d="M46 16 L60 28 L52 33 L39 22 Z" fill="#A3E3EB" stroke="#78C2CC" stroke-width="1.1"/>
+                <path d="M74 16 L60 28 L68 33 L81 22 Z" fill="#A3E3EB" stroke="#78C2CC" stroke-width="1.1"/>
+                <line x1="60" y1="28" x2="60" y2="108" stroke="#78C2CC" stroke-width="1"/>
+                <rect x="66" y="45" width="12" height="14" rx="1" fill="#A6E4EC" stroke="#78C2CC" stroke-width="1"/>
+                <circle cx="60" cy="40" r="1" fill="#FFFFFF"/>
+                <circle cx="60" cy="54" r="1" fill="#FFFFFF"/>
+                <circle cx="60" cy="68" r="1" fill="#FFFFFF"/>
+                <circle cx="60" cy="82" r="1" fill="#FFFFFF"/>
+            </svg>`,
+
+            // 12. Polo negra y vino/burdeos (Ferrari)
+            top_polo_ferrari: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M34 22 L12 42 L25 56 L36 44 L36 106 L84 106 L84 44 L95 56 L108 42 L86 22 L70 16 L50 16 Z" fill="#18181B" stroke="#09090B" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M34 22 L12 42 L25 56 L36 44 L84 44 L95 56 L108 42 L86 22 L70 16 L50 16 Z" fill="#6B1D2B"/>
+                <rect x="36" y="40" width="48" height="2.2" fill="#FFFFFF"/>
+                <rect x="36" y="44" width="48" height="2.2" fill="#FFFFFF"/>
+                <path d="M46 16 L60 28 L52 34 L40 22 Z" fill="#571521" stroke="#3D0D16" stroke-width="1"/>
+                <path d="M74 16 L60 28 L68 34 L80 22 Z" fill="#571521" stroke="#3D0D16" stroke-width="1"/>
+                <rect x="66" y="54" width="12" height="14" rx="1" fill="#1F1F22" stroke="#3F3F46" stroke-width="0.9"/>
+                <circle cx="72" cy="60" r="2.2" fill="#FACC15"/>
+            </svg>`,
+
+            // 13. Zapatillas negras con franja blanca (Vans)
+            foot_vans_black: `<svg viewBox="0 0 130 90" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(8, 12)">
+                    <path d="M12 48 Q10 28 24 22 L42 28 Q58 34 78 36 Q102 38 106 48 L104 54 L12 54 Z" fill="#141414" stroke="#000000" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M22 39 Q46 46 66 36 Q84 29 94 42" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+                    <path d="M10 51 L106 51 L105 60 L11 60 Z" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+                    <line x1="42" y1="29" x2="52" y2="35" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="49" y1="32" x2="59" y2="38" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                </g>
+            </svg>`,
+
+            // 14. Botas cuero café oscuro hebilla (Harley-Davidson)
+            foot_harley_boots: `<svg viewBox="0 0 130 110" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(14, 10)">
+                    <path d="M26 10 L58 10 L58 58 Q74 62 96 68 L98 78 L18 78 L18 64 L26 58 Z" fill="#3B2219" stroke="#21120D" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M18 78 L42 78 L40 88 L18 88 Z" fill="#1E110C"/>
+                    <path d="M42 78 L98 78 L96 84 L42 84 Z" fill="#2A1710"/>
+                    <rect x="24" y="50" width="38" height="7" fill="#2B1710" stroke="#1A0D08" stroke-width="0.9"/>
+                    <rect x="38" y="49" width="11" height="9" rx="1" fill="none" stroke="#D1D5DB" stroke-width="2"/>
+                    <line x1="43" y1="49" x2="43" y2="58" stroke="#D1D5DB" stroke-width="1.2"/>
+                </g>
+            </svg>`,
+
+            // 15. Chaqueta de cuero café bomber minimalista (ANA)
+            outer_bomber_ana: `<svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <path d="M34 22 L10 56 L22 65 L35 45 L35 102 L85 102 L85 45 L98 65 L110 56 L86 22 L70 16 L50 16 Z" fill="#633A26" stroke="#2B180F" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M46 16 L60 28 L52 33 L38 22 Z" fill="#522F1E" stroke="#2B180F" stroke-width="1.2"/>
+                <path d="M74 16 L60 28 L68 33 L82 22 Z" fill="#522F1E" stroke="#2B180F" stroke-width="1.2"/>
+                <line x1="60" y1="28" x2="60" y2="95" stroke="#B0B5BA" stroke-width="1.8"/>
+                <rect x="35" y="95" width="50" height="7" fill="#3D2316" stroke="#2B180F" stroke-width="1"/>
+                <line x1="42" y1="68" x2="49" y2="82" stroke="#2B180F" stroke-width="2" stroke-linecap="round"/>
+                <line x1="78" y1="68" x2="71" y2="82" stroke="#2B180F" stroke-width="2" stroke-linecap="round"/>
+                <path d="M10 56 L22 65 L25 60 L13 51 Z" fill="#3D2316"/>
+                <path d="M110 56 L98 65 L95 60 L107 51 Z" fill="#3D2316"/>
+            </svg>`
+        };
+
+        function getGarmentVisual(item, sizeClass = 'w-16 h-16') {
+            if (!item) return '';
+            if (customPhotos[item.id]) {
+                return `<div class="${sizeClass} rounded-xl bg-white border border-alta-border overflow-hidden flex items-center justify-center shrink-0">
+                    <img src="${customPhotos[item.id]}" alt="${item.shortName}" class="w-full h-full object-cover">
+                </div>`;
+            }
+            const svg = garmentSVGs[item.id] || `<i data-lucide="${item.icon}" class="w-6 h-6 text-alta-ink"></i>`;
+            return `<div class="${sizeClass} rounded-xl bg-neutral-50 border border-alta-border p-1.5 flex items-center justify-center shrink-0">
+                ${svg}
+            </div>`;
+        }
+
+        function triggerPhotoUpload(itemId) {
+            pendingPhotoItemId = itemId;
+            const input = document.getElementById('global-photo-input');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file || !pendingPhotoItemId) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                customPhotos[pendingPhotoItemId] = e.target.result;
+                try {
+                    localStorage.setItem('alta_studio_photos', JSON.stringify(customPhotos));
+                    showToast('Foto real guardada para la prenda');
+                } catch (err) {
+                    showToast('Imagen muy grande; se mostrará temporalmente');
+                }
+                refreshAllViews();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function restoreGarmentSVG(itemId) {
+            delete customPhotos[itemId];
+            localStorage.setItem('alta_studio_photos', JSON.stringify(customPhotos));
+            showToast('Ilustración SVG restaurada');
+            refreshAllViews();
+        }
+
+        function refreshAllViews() {
+            const activeFilter = document.querySelector('.filter-btn.active')?.textContent?.split(' ')[0] || 'Todos';
+            const mapFilter = { Todos: 'Todos', Superiores: 'Tops', Abrigos: 'Outerwear', Pantalones: 'Bottoms', Calzado: 'Footwear' };
+            renderWardrobe(mapFilter[activeFilter] || 'Todos');
+            if (currentOutfit) renderDailyOutfit(currentOutfit);
+            if (weeklyPlan.length) renderWeeklyPlan();
+            renderColorStudio();
+            renderFavorites();
+        }
+
+        // Update Favorite counts
+        function updateFavBadges() {
+            const count = favorites.length;
+            const desktopBadge = document.getElementById('fav-count');
+            const mobileBadge = document.getElementById('fav-count-mobile');
+            if (desktopBadge) desktopBadge.textContent = count;
+            if (mobileBadge) mobileBadge.textContent = count;
+        }
+
+        // Lookup a wardrobe item by its ID
+        function getItem(id) {
+            return wardrobe.find(item => item.id === id) || null;
+        }
+
+        // Pick a random element from an array
+        function pickRandom(list) {
+            return list[Math.floor(Math.random() * list.length)];
+        }
+
+        // Display a temporary toast notification
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-msg');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        // ==========================================
+        // 4. OUTFIT CURATION ENGINE
+        // ==========================================
+        function setWeather(w) {
+            currentWeather = w;
+            document.querySelectorAll('.weather-btn').forEach(btn => {
+                btn.classList.remove('bg-black', 'text-white', 'border-black');
+                btn.classList.add('bg-alta-bg', 'text-alta-ink', 'border-alta-border');
+            });
+            const active = document.getElementById(`weather-${w}`);
+            if (active) {
+                active.classList.add('bg-black', 'text-white', 'border-black');
+                active.classList.remove('bg-alta-bg', 'text-alta-ink', 'border-alta-border');
+            }
+            const toggle = document.getElementById('toggle-outerwear');
+            if (toggle) {
+                if (w === 'calor') toggle.checked = false;
+                if (w === 'frio' || w === 'lluvia') toggle.checked = true;
+            }
+            showToast(`Clima ajustado a ${w.charAt(0).toUpperCase() + w.slice(1)}`);
+        }
+
+        function togglePinPiece(role, itemId) {
+            if (pinnedPieces[role] === itemId) {
+                pinnedPieces[role] = null;
+                showToast('Prenda desfijada');
+            } else {
+                pinnedPieces[role] = itemId;
+                showToast('Prenda fijada para la próxima combinación');
+            }
+            renderPinnedSummary();
+            if (currentOutfit) renderDailyOutfit(currentOutfit);
+        }
+
+        function clearAllPins() {
+            pinnedPieces = { top: null, outer: null, bottom: null, shoe: null };
+            renderPinnedSummary();
+            if (currentOutfit) renderDailyOutfit(currentOutfit);
+            showToast('Todas las prendas desfijadas');
+        }
+
+        function renderPinnedSummary() {
+            const el = document.getElementById('pinned-summary');
+            if (!el) return;
+            const entries = Object.entries(pinnedPieces).filter(([, id]) => !!id);
+            if (entries.length === 0) {
+                el.innerHTML = `<span class="text-[11px] text-alta-muted">Tip: fija cualquier prenda con el ícono de pin.</span>`;
+                return;
+            }
+            el.innerHTML = entries.map(([role, id]) => {
+                const item = getItem(id);
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-medium">
+                    <i data-lucide="pin" class="w-3 h-3"></i> ${item ? item.shortName : role}
+                </span>`;
+            }).join('') + `<button onclick="clearAllPins()" class="text-[11px] underline text-neutral-500 hover:text-black ml-1">Limpiar</button>`;
+            lucide.createIcons();
+        }
+
+        function swapSinglePiece(role) {
+            if (!currentOutfit) return;
+            const catMap = { top: 'Tops', outer: 'Outerwear', bottom: 'Bottoms', shoe: 'Footwear' };
+            const currentId = currentOutfit[role]?.id;
+            const candidates = wardrobe.filter(i => i.category === catMap[role] && i.id !== currentId);
+            if (candidates.length === 0) return;
+            const next = pickRandom(candidates);
+            currentOutfit[role] = next;
+            if (pinnedPieces[role]) pinnedPieces[role] = next.id;
+            currentOutfit.justification = buildJustification(currentOutfit.designerKey, currentOutfit.occasion, currentOutfit.top, currentOutfit.outer, currentOutfit.bottom, currentOutfit.shoe);
+            currentOutfit.tip = buildStylistTip(currentOutfit.top, currentOutfit.outer, currentOutfit.bottom, currentOutfit.shoe);
+            currentOutfit.accessories = buildAccessories(currentOutfit.top, currentOutfit.outer, currentOutfit.bottom, currentOutfit.shoe);
+            renderPinnedSummary();
+            renderDailyOutfit(currentOutfit);
+            showToast(`Cambiado a ${next.shortName}`);
+        }
+
+        function logWornToday() {
+            if (!currentOutfit) return;
+            const today = new Date().toISOString().slice(0, 10);
+            const items = [currentOutfit.top, currentOutfit.outer, currentOutfit.bottom, currentOutfit.shoe].filter(Boolean);
+            items.forEach(item => {
+                const prev = wearHistory[item.id] || { count: 0, lastWorn: null };
+                wearHistory[item.id] = { count: prev.count + 1, lastWorn: today };
+            });
+            localStorage.setItem('alta_studio_wear_history', JSON.stringify(wearHistory));
+            renderWardrobe('Todos');
+            showToast('Look registrado en tu historial de uso');
+        }
+
+        function resetLaundryItem(itemId) {
+            if (wearHistory[itemId]) {
+                wearHistory[itemId].lastWorn = null;
+                localStorage.setItem('alta_studio_wear_history', JSON.stringify(wearHistory));
+                renderWardrobe('Todos');
+                showToast('Prenda marcada como limpia y lista');
+            }
+        }
+
+        function buildAccessories(top, outer, bottom, shoe) {
+            const isBrownShoe = shoe.id === 'foot_harley_boots' || shoe.id === 'foot_olive_sneakers';
+            const belt = isBrownShoe
+                ? 'Cinturón de cuero café oscuro con hebilla plateada o envejecida.'
+                : 'Cinturón de cuero negro minimalista (o sin cinturón si llevas jogger).';
+            const watch = (outer || shoe.id === 'foot_harley_boots')
+                ? 'Reloj con correa de cuero café/negra o brazalete de acero cepillado.'
+                : 'Reloj deportivo minimalista o acero limpio.';
+            const socks = (bottom.id === 'bot_adidas_jogger' || shoe.id === 'foot_reebok_grey')
+                ? 'Calcetines medios blancos o grises limpios.'
+                : 'Calcetines invisibles o negros/café al tono del pantalón.';
+            const extra = (currentWeather === 'calor')
+                ? 'Gafas de sol con montura acetato café o negro.'
+                : (currentWeather === 'lluvia' ? 'Paraguas compacto negro y cuidado con el bajo del pantalón.' : 'Gafas de sol clásicas o anillo minimalista en plata.');
+            return { belt, watch, socks, extra };
+        }
+
+        function curateOutfit(day, occasion, designerChoice, includeOuterwear = true, usedIds = []) {
+            const activeDesigner = designerChoice === 'auto'
+                ? pickRandom(['blazy', 'rider', 'trotter', 'anderson', 'heritage'])
+                : designerChoice;
+
+            const tops = wardrobe.filter(i => i.category === 'Tops');
+            const outers = wardrobe.filter(i => i.category === 'Outerwear');
+            const bottoms = wardrobe.filter(i => i.category === 'Bottoms');
+            const footwear = wardrobe.filter(i => i.category === 'Footwear');
+
+            // Score function to prioritize designer vibe, occasion, weather, and rotation
+            const scoreItem = (item) => {
+                let s = Math.random() * 2;
+                if (item.vibe.includes(activeDesigner)) s += 4;
+                if (item.occasions.includes(occasion)) s += 3;
+                if (usedIds.includes(item.id)) s -= 2.5;
+                if (wearHistory[item.id]?.lastWorn) s -= 1.2;
+                if (currentWeather === 'calor' && item.id === 'top_sweatshirt_tommy') s -= 4;
+                if ((currentWeather === 'frio' || currentWeather === 'lluvia') && item.id === 'foot_harley_boots') s += 2;
+                return s;
+            };
+
+            const selectBest = (list, pinnedId) => {
+                if (pinnedId) {
+                    const found = list.find(i => i.id === pinnedId);
+                    if (found) return found;
+                }
+                return [...list].sort((a, b) => scoreItem(b) - scoreItem(a))[0];
+            };
+
+            const top = selectBest(tops, pinnedPieces.top);
+            const bottom = selectBest(bottoms, pinnedPieces.bottom);
+            const shoe = selectBest(footwear, pinnedPieces.shoe);
+
+            // Outerwear logic: optional or based on occasion/toggle/weather
+            let outer = null;
+            if (pinnedPieces.outer) {
+                outer = getItem(pinnedPieces.outer);
+            } else if (includeOuterwear && currentWeather !== 'calor' && (occasion !== 'Deportivo / Urbano' || currentWeather === 'frio' || currentWeather === 'lluvia' || Math.random() > 0.45)) {
+                outer = selectBest(outers);
+            }
+
+            // Build editorial justification in Spanish
+            const justification = buildJustification(activeDesigner, occasion, top, outer, bottom, shoe);
+            const tip = buildStylistTip(top, outer, bottom, shoe);
+            const accessories = buildAccessories(top, outer, bottom, shoe);
+
+            return {
+                id: 'look_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                day,
+                occasion,
+                designerKey: activeDesigner,
+                designerLabel: designerNamesMap[activeDesigner],
+                top,
+                outer,
+                bottom,
+                shoe,
+                justification,
+                tip,
+                accessories
+            };
+        }
+
+        // Dynamic stylist tip that strictly references the exact garments in the outfit
+        function buildStylistTip(top, outer, bottom, shoe) {
+            const parts = [];
+
+            // Top-specific styling advice
+            const topTips = {
+                top_polo_bicolor: `Lleva tu ${top.shortName} con el botón superior abierto para equilibrar el bloque de color con tu ${bottom.shortName}.`,
+                top_basic_black: `Haz un ligero tuck frontal con tu ${top.shortName} en el ${bottom.shortName} para definir la silueta y dejar ver la línea de la cintura.`,
+                top_sweatshirt_tommy: `Sube ligeramente las mangas de tu ${top.shortName} hasta el antebrazo para un aire relajado y editorial junto al ${bottom.shortName}.`,
+                top_shirt_zara: `Lleva tu ${top.shortName} por dentro del ${bottom.shortName} o con un doblez pulcro en los puños para resaltar su línea vertical.`,
+                top_shirt_sky: `Deja los dos primeros botones desabrochados de tu ${top.shortName} para iluminar el rostro sobre el ${bottom.shortName}.`,
+                top_polo_ferrari: `Usa tu ${top.shortName} bien ajustada en los hombros; el contraste vino/negro luce impecable con tu ${bottom.shortName}.`
+            };
+            parts.push(topTips[top.id] || top.tip);
+
+            // Outerwear-specific advice when a layer is included
+            if (outer) {
+                const outerTips = {
+                    outer_bomber_giii: `Lleva la ${outer.shortName} abierta sobre tu ${top.shortName} para crear capas con profundidad de textura.`,
+                    outer_bomber_ana: `Mantén la ${outer.shortName} abierta o semiabierta para lucir el cuello limpio junto a tu ${top.shortName}.`
+                };
+                parts.push(outerTips[outer.id] || outer.tip);
+            }
+
+            // Bottom + footwear pairing advice
+            const bottomShoeTip = (() => {
+                if (bottom.id === 'bot_blue_jeans' && shoe.id === 'foot_harley_boots') {
+                    return `Un solo doblez limpio en la basta del ${bottom.shortName} destaca la hebilla de tus ${shoe.shortName}.`;
+                }
+                if (bottom.id === 'bot_blue_jeans' && shoe.id === 'foot_vans_black') {
+                    return `Un doblez sutil en el ${bottom.shortName} deja respirar la línea blanca de tus ${shoe.shortName}.`;
+                }
+                if (bottom.id === 'bot_brown_pants' && shoe.id === 'foot_harley_boots') {
+                    return `Deja caer la basta recta del ${bottom.shortName} suavemente sobre el empeine de tus ${shoe.shortName}.`;
+                }
+                if (bottom.id === 'bot_brown_pants' && shoe.id === 'foot_olive_sneakers') {
+                    return `Los tonos tierra del ${bottom.shortName} se conectan de forma natural con tus ${shoe.shortName}.`;
+                }
+                if (bottom.id === 'bot_adidas_jogger' && shoe.id === 'foot_reebok_grey') {
+                    return `Las líneas deportivas del ${bottom.shortName} fluyen limpiamente hacia tus ${shoe.shortName}.`;
+                }
+                return `Cierra el conjunto dejando que el ${bottom.shortName} caiga con naturalidad sobre tus ${shoe.shortName}.`;
+            })();
+            parts.push(bottomShoeTip);
+
+            return parts.join(' ');
+        }
+
+        function buildJustification(designerKey, occasion, top, outer, bottom, shoe) {
+            const designerIntros = {
+                blazy: `Bajo la filosofía Classic Reimagined de Matthieu Blazy (Chanel), este conjunto equilibra piezas esenciales con proporciones impecables.`,
+                rider: `Inspirado en el Opulent Daywear de Michael Rider (Celine), la combinación prioriza el carácter auténtico del denim, el cuero y una silueta relajada.`,
+                trotter: `Siguiendo el Quiet Luxury de Louise Trotter (Bottega Veneta), el foco recae en la armonía de tonos neutros/tierra y líneas limpias sin ruido visual.`,
+                anderson: `Con el toque intelectual y Sharp Tailoring de Jonathan Anderson (Dior), se juega con los contrastes de textura y la verticalidad visual.`,
+                heritage: `Desde la energía Elevated Heritage Sportswear 2026, este look eleva piezas de archivo deportivas con un encuadre urbano y contemporáneo.`
+            };
+
+            const layerNote = outer
+                ? ` La capa de ${outer.brand} (${outer.colorNames}) aporta estructura y lujo táctil sobre ${top.shortName}.`
+                : ` Llevar ${top.shortName} como pieza principal mantiene una silueta limpia y respirable ideal para ${occasion.toLowerCase()}.`;
+
+            return `${designerIntros[designerKey]}${layerNote} El cierre con ${bottom.shortName} y ${shoe.shortName} asegura un balance cromático perfecto para un ${occasion.toLowerCase()}.`;
+        }
+
+        // Render color swatches helper
+        function renderSwatches(colors) {
+            return colors.map(c => `<span class="inline-block w-3.5 h-3.5 rounded-full swatch-ring" style="background-color:${c}" title="${c}"></span>`).join('');
+        }
+
+        // Render single piece row inside outfit card
+        function renderPieceCard(item, roleLabel, roleKey = null) {
+            if (!item) return '';
+            const isPinned = roleKey && pinnedPieces[roleKey] === item.id;
+            const actionsHtml = roleKey ? `
+                <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="togglePinPiece('${roleKey}', '${item.id}')" title="${isPinned ? 'Desfijar prenda' : 'Fijar esta prenda'}" class="p-1.5 rounded-full border ${isPinned ? 'bg-amber-100 border-amber-400 text-amber-900' : 'bg-white border-alta-border text-neutral-500 hover:border-black hover:text-black'} transition">
+                        <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button onclick="swapSinglePiece('${roleKey}')" title="Cambiar solo esta prenda" class="p-1.5 rounded-full border bg-white border-alta-border text-neutral-500 hover:border-black hover:text-black transition">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            ` : '';
+            return `
+                <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-alta-bg border ${isPinned ? 'border-amber-400 ring-1 ring-amber-200' : 'border-alta-border'} hover:border-neutral-400 transition">
+                    ${getGarmentVisual(item, 'w-20 h-20 sm:w-24 sm:h-24')}
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-alta-muted">${roleLabel}</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-alta-border text-alta-ink">${item.brand}</span>
+                                ${actionsHtml}
+                            </div>
+                        </div>
+                        <h4 class="text-sm font-semibold text-alta-ink leading-snug mt-0.5">${item.name}</h4>
+                        <div class="flex items-center gap-2 mt-2">
+                            <div class="flex items-center gap-1">${renderSwatches(item.colors)}</div>
+                            <span class="text-[11px] text-alta-muted truncate">${item.colorNames} · ${item.trend}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Generate and display daily outfit
+        function generateDailyOutfit() {
+            const day = document.getElementById('select-day').value;
+            const occasion = document.getElementById('select-occasion').value;
+            const designer = document.getElementById('select-designer').value;
+            const includeOuterwear = document.getElementById('toggle-outerwear').checked;
+
+            currentOutfit = curateOutfit(day, occasion, designer, includeOuterwear);
+            renderDailyOutfit(currentOutfit);
+            showToast(`Outfit curado para el ${day}`);
+        }
+
+        function renderDailyOutfit(outfit) {
+            const container = document.getElementById('daily-outfit-container');
+            const isSaved = favorites.some(f =>
+                f.top.id === outfit.top.id &&
+                f.bottom.id === outfit.bottom.id &&
+                f.shoe.id === outfit.shoe.id &&
+                (f.outer?.id || null) === (outfit.outer?.id || null)
+            );
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Left Editorial Meta & Justification -->
+                    <div class="lg:col-span-5 bg-alta-ink text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-300">${outfit.day} · ${outfit.occasion}</span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-medium tracking-wider uppercase">ALTA 2026</span>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-medium leading-tight">Curaduría del Día</h3>
+                                <p class="text-xs sm:text-sm text-neutral-300 mt-1.5 flex items-center gap-1.5">
+                                    <i data-lucide="award" class="w-4 h-4 text-amber-300"></i>
+                                    ${outfit.designerLabel}
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t border-white/15 space-y-2">
+                                <h4 class="text-[11px] font-bold uppercase tracking-widest text-neutral-400">Justificación de Estilo</h4>
+                                <p class="text-sm text-neutral-200 leading-relaxed font-light">${outfit.justification}</p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5">
+                                <h4 class="text-[11px] font-bold uppercase tracking-widest text-amber-200 flex items-center gap-1.5">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tip del Estilista
+                                </h4>
+                                <p class="text-xs sm:text-sm text-neutral-200 leading-relaxed">${outfit.tip}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                            <button onclick="logWornToday()" class="w-full px-4 py-2.5 rounded-full bg-amber-400 text-black hover:bg-amber-300 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                Usé este look hoy
+                            </button>
+                            <button onclick="saveCurrentFavorite()" class="flex-1 px-4 py-2.5 rounded-full ${isSaved ? 'bg-emerald-600 text-white' : 'bg-white text-black hover:bg-neutral-200'} text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+                                ${isSaved ? 'Guardado' : 'Guardar Look'}
+                            </button>
+                            <button onclick="generateDailyOutfit()" class="px-4 py-2.5 rounded-full border border-white/30 text-white text-xs sm:text-sm font-medium hover:bg-white/10 transition flex items-center gap-1.5">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                Otro
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Pieces Breakdown -->
+                    <div class="lg:col-span-7 p-6 sm:p-8 bg-white space-y-5">
+                        <div class="flex items-center justify-between pb-2 border-b border-alta-border">
+                            <span class="text-xs font-bold uppercase tracking-widest text-alta-ink">Vista Flat-Lay del Look</span>
+                            <span class="text-xs text-alta-muted">${outfit.outer ? '4 piezas' : '3 piezas'}</span>
+                        </div>
+                        <!-- Visual Flat-Lay Strip -->
+                        <div class="grid grid-cols-2 sm:grid-cols-${outfit.outer ? '4' : '3'} gap-3">
+                            <div class="flex flex-col items-center p-3 rounded-2xl bg-alta-bg border border-alta-border text-center gap-2">
+                                ${getGarmentVisual(outfit.top, 'w-20 h-20')}
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-alta-muted">Superior</span>
+                            </div>
+                            ${outfit.outer ? `
+                            <div class="flex flex-col items-center p-3 rounded-2xl bg-alta-bg border border-alta-border text-center gap-2">
+                                ${getGarmentVisual(outfit.outer, 'w-20 h-20')}
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-alta-muted">Capa</span>
+                            </div>` : ''}
+                            <div class="flex flex-col items-center p-3 rounded-2xl bg-alta-bg border border-alta-border text-center gap-2">
+                                ${getGarmentVisual(outfit.bottom, 'w-20 h-20')}
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-alta-muted">Pantalón</span>
+                            </div>
+                            <div class="flex flex-col items-center p-3 rounded-2xl bg-alta-bg border border-alta-border text-center gap-2">
+                                ${getGarmentVisual(outfit.shoe, 'w-20 h-20')}
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-alta-muted">Calzado</span>
+                            </div>
+                        </div>
+                        <div class="space-y-3 pt-1">
+                            ${renderPieceCard(outfit.top, 'Superior (Top)', 'top')}
+                            ${outfit.outer ? renderPieceCard(outfit.outer, 'Abrigo / Capa (Outerwear)', 'outer') : `
+                                <div class="p-3.5 rounded-2xl border border-dashed border-neutral-300 text-xs text-alta-muted flex items-center gap-2">
+                                    <i data-lucide="sun" class="w-4 h-4"></i>
+                                    Sin capa exterior para un look ligero y depurado.
+                                </div>
+                            `}
+                            ${renderPieceCard(outfit.bottom, 'Pantalón (Bottom)', 'bottom')}
+                            ${renderPieceCard(outfit.shoe, 'Calzado (Footwear)', 'shoe')}
+                        </div>
+                        ${outfit.accessories ? `
+                        <div class="p-4 rounded-2xl bg-neutral-50 border border-alta-border space-y-2">
+                            <h4 class="text-[10px] font-bold uppercase tracking-widest text-alta-ink flex items-center gap-1.5">
+                                <i data-lucide="watch" class="w-3.5 h-3.5"></i> Accesorios &amp; Detalles de Cierre
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-neutral-600">
+                                <p><strong class="text-alta-ink">Cinturón:</strong> ${outfit.accessories.belt}</p>
+                                <p><strong class="text-alta-ink">Reloj:</strong> ${outfit.accessories.watch}</p>
+                                <p><strong class="text-alta-ink">Calcetines:</strong> ${outfit.accessories.socks}</p>
+                                <p><strong class="text-alta-ink">Extra:</strong> ${outfit.accessories.extra}</p>
+                            </div>
+                        </div>` : ''}
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 5. WEEKLY PLANNER
+        // ==========================================
+        const weekDays = [
+            { day: 'Lunes', occ: 'Universidad / Trabajo', des: 'blazy' },
+            { day: 'Martes', occ: 'Casual Diario', des: 'trotter' },
+            { day: 'Miércoles', occ: 'Universidad / Trabajo', des: 'anderson' },
+            { day: 'Jueves', occ: 'Casual Diario', des: 'heritage' },
+            { day: 'Viernes', occ: 'Salida / Cita', des: 'rider' },
+            { day: 'Sábado', occ: 'Noche / Sofisticado', des: 'rider' },
+            { day: 'Domingo', occ: 'Deportivo / Urbano', des: 'heritage' }
+        ];
+
+        function generateWeeklyPlan() {
+            const usedIds = [];
+            weeklyPlan = weekDays.map(entry => {
+                const includeOuter = entry.occ !== 'Deportivo / Urbano';
+                const look = curateOutfit(entry.day, entry.occ, entry.des, includeOuter, usedIds);
+                usedIds.push(look.top.id, look.bottom.id, look.shoe.id);
+                if (look.outer) usedIds.push(look.outer.id);
+                return look;
+            });
+            renderWeeklyPlan();
+            showToast('Rotación semanal actualizada');
+        }
+
+        function regenerateDay(index) {
+            const entry = weekDays[index];
+            const includeOuter = entry.occ !== 'Deportivo / Urbano';
+            weeklyPlan[index] = curateOutfit(entry.day, entry.occ, 'auto', includeOuter);
+            renderWeeklyPlan();
+            showToast(`${entry.day} regenerado`);
+        }
+
+        function renderWeeklyPlan() {
+            const grid = document.getElementById('weekly-grid');
+            grid.innerHTML = weeklyPlan.map((look, idx) => `
+                <div class="editorial-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between border-b border-alta-border pb-3">
+                            <div>
+                                <h3 class="font-serif text-xl font-semibold text-alta-ink">${look.day}</h3>
+                                <p class="text-[11px] text-alta-muted">${look.occasion}</p>
+                            </div>
+                            <button onclick="regenerateDay(${idx})" title="Regenerar este día" class="p-2 rounded-full border border-alta-border hover:border-black hover:bg-neutral-50 transition">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-${look.outer ? '4' : '3'} gap-1.5">
+                            ${getGarmentVisual(look.top, 'w-full aspect-square')}
+                            ${look.outer ? getGarmentVisual(look.outer, 'w-full aspect-square') : ''}
+                            ${getGarmentVisual(look.bottom, 'w-full aspect-square')}
+                            ${getGarmentVisual(look.shoe, 'w-full aspect-square')}
+                        </div>
+
+                        <div class="space-y-1.5 text-xs pt-1">
+                            <p class="font-medium text-alta-ink truncate">${look.top.shortName}</p>
+                            ${look.outer ? `<p class="text-neutral-600 truncate">+ ${look.outer.shortName}</p>` : ''}
+                            <p class="text-neutral-600 truncate">${look.bottom.shortName}</p>
+                            <p class="text-neutral-600 truncate">${look.shoe.shortName}</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-alta-border flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-alta-muted truncate">${look.designerLabel.split('—')[0]}</span>
+                        <button onclick="loadWeeklyToDaily(${idx})" class="text-[11px] font-semibold text-alta-ink underline underline-offset-4 hover:text-neutral-600 shrink-0">Ver Detalle</button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function loadWeeklyToDaily(idx) {
+            currentOutfit = weeklyPlan[idx];
+            renderDailyOutfit(currentOutfit);
+            switchTab('estilista');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 6. WARDROBE RENDERING & FILTER
+        // ==========================================
+        function filterWardrobe(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-black', 'text-white', 'border-black');
+                btn.classList.add('bg-white', 'text-alta-ink', 'border-alta-border');
+            });
+            event.target.classList.add('active', 'bg-black', 'text-white', 'border-black');
+            event.target.classList.remove('bg-white', 'text-alta-ink', 'border-alta-border');
+
+            renderWardrobe(category);
+        }
+
+        function renderWardrobe(filter = 'Todos') {
+            const grid = document.getElementById('wardrobe-grid');
+            const items = filter === 'Todos' ? wardrobe : wardrobe.filter(i => i.category === filter);
+
+            grid.innerHTML = items.map(item => {
+                const hasCustom = !!customPhotos[item.id];
+                return `
+                <div class="editorial-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-alta-bg border border-alta-border text-alta-ink">
+                                ${item.categoryLabel}
+                            </span>
+                            <span class="text-[11px] font-semibold uppercase tracking-widest text-alta-muted">${item.brand}</span>
+                        </div>
+                        <div class="flex justify-center py-2">
+                            ${getGarmentVisual(item, 'w-36 h-36 sm:w-40 sm:h-40')}
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-alta-ink leading-snug mt-0.5">${item.name}</h3>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-alta-border space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                ${renderSwatches(item.colors)}
+                                <span class="text-[11px] text-alta-muted">${item.colorNames}</span>
+                            </div>
+                        </div>
+                        <div class="inline-block px-2.5 py-1 rounded-md bg-neutral-100 text-[10px] font-semibold tracking-wide text-alta-ink">
+                            Tendencia 2026: ${item.trend}
+                        </div>
+                        ${wearHistory[item.id] ? `
+                        <div class="flex items-center justify-between text-[11px] px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+                            <span>Usos: <strong>${wearHistory[item.id].count}</strong>${wearHistory[item.id].lastWorn ? ` · Último: ${wearHistory[item.id].lastWorn}` : ' · Limpia'}</span>
+                            ${wearHistory[item.id].lastWorn ? `<button onclick="resetLaundryItem('${item.id}')" class="underline font-semibold hover:text-black">Marcar limpia</button>` : ''}
+                        </div>` : ''}
+                        <div class="flex items-center gap-2 pt-1">
+                            <button onclick="triggerPhotoUpload('${item.id}')" class="flex-1 px-3 py-1.5 rounded-full border border-alta-border text-[11px] font-medium hover:border-black hover:bg-neutral-50 transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="upload" class="w-3 h-3"></i>
+                                ${hasCustom ? 'Cambiar Foto' : 'Subir Foto'}
+                            </button>
+                            ${hasCustom ? `
+                            <button onclick="restoreGarmentSVG('${item.id}')" class="px-3 py-1.5 rounded-full border border-alta-border text-[11px] font-medium text-neutral-600 hover:border-red-600 hover:text-red-600 transition">
+                                Restaurar Ilustración
+                            </button>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 7. DESIGNERS GUIDE RENDERING
+        // ==========================================
+        function renderDesigners() {
+            const grid = document.getElementById('designers-grid');
+            grid.innerHTML = designers.map(d => `
+                <div class="editorial-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-start justify-between gap-4 border-b border-alta-border pb-4">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-alta-muted">${d.house}</p>
+                            <h3 class="font-serif text-2xl font-semibold text-alta-ink">${d.name}</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-alta-ink text-white text-[10px] font-semibold tracking-wider uppercase">${d.code}</span>
+                    </div>
+                    <p class="text-sm text-neutral-700 leading-relaxed">${d.description}</p>
+                    <div class="p-4 rounded-xl bg-alta-bg border border-alta-border space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-alta-ink">Cómo llevarlo con tu armario</span>
+                            <div class="flex gap-1">${renderSwatches(d.palette)}</div>
+                        </div>
+                        <p class="text-xs text-neutral-600 leading-relaxed">${d.howToApply}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 8. FAVORITES (LOCAL STORAGE)
+        // ==========================================
+        function saveCurrentFavorite() {
+            if (!currentOutfit) return;
+            const exists = favorites.some(f =>
+                f.top.id === currentOutfit.top.id &&
+                f.bottom.id === currentOutfit.bottom.id &&
+                f.shoe.id === currentOutfit.shoe.id &&
+                (f.outer?.id || null) === (currentOutfit.outer?.id || null)
+            );
+            if (exists) {
+                showToast('Este look ya está en tus guardados');
+                return;
+            }
+            favorites.unshift(currentOutfit);
+            localStorage.setItem('alta_studio_favs', JSON.stringify(favorites));
+            updateFavBadges();
+            renderDailyOutfit(currentOutfit);
+            renderFavorites();
+            showToast('Look guardado en Favoritos');
+        }
+
+        function removeFavorite(index) {
+            favorites.splice(index, 1);
+            localStorage.setItem('alta_studio_favs', JSON.stringify(favorites));
+            updateFavBadges();
+            renderFavorites();
+            showToast('Look eliminado');
+        }
+
+        function clearFavorites() {
+            favorites = [];
+            localStorage.setItem('alta_studio_favs', JSON.stringify(favorites));
+            updateFavBadges();
+            renderFavorites();
+            showToast('Favoritos limpiados');
+        }
+
+        function renderFavorites() {
+            const grid = document.getElementById('favorites-grid');
+            if (favorites.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full editorial-card rounded-2xl p-12 text-center space-y-3">
+                        <i data-lucide="heart" class="w-8 h-8 text-neutral-300 mx-auto"></i>
+                        <h3 class="font-serif text-xl font-medium text-alta-ink">Aún no has guardado ningún outfit</h3>
+                        <p class="text-sm text-alta-muted">Genera un look en la pestaña "Elegir Outfit de Hoy" y haz clic en Guardar Look.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = favorites.map((look, idx) => `
+                <div class="editorial-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-start justify-between border-b border-alta-border pb-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-alta-muted">${look.day} · ${look.occasion}</span>
+                            <h3 class="font-serif text-lg font-semibold text-alta-ink mt-0.5">${look.designerLabel.split('—')[0]}</h3>
+                        </div>
+                        <button onclick="removeFavorite(${idx})" class="p-2 rounded-full border border-alta-border text-neutral-500 hover:text-red-600 hover:border-red-200 transition" title="Eliminar">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-${look.outer ? '4' : '3'} gap-2">
+                        ${getGarmentVisual(look.top, 'w-full aspect-square')}
+                        ${look.outer ? getGarmentVisual(look.outer, 'w-full aspect-square') : ''}
+                        ${getGarmentVisual(look.bottom, 'w-full aspect-square')}
+                        ${getGarmentVisual(look.shoe, 'w-full aspect-square')}
+                    </div>
+                    <div class="space-y-1 text-xs">
+                        <p><strong class="text-alta-ink">Top:</strong> ${look.top.name} (${look.top.brand})</p>
+                        ${look.outer ? `<p><strong class="text-alta-ink">Abrigo:</strong> ${look.outer.name} (${look.outer.brand})</p>` : ''}
+                        <p><strong class="text-alta-ink">Pantalón:</strong> ${look.bottom.name} (${look.bottom.brand})</p>
+                        <p><strong class="text-alta-ink">Calzado:</strong> ${look.shoe.name} (${look.shoe.brand})</p>
+                    </div>
+                    <p class="text-xs text-alta-muted italic border-t border-alta-border pt-3">"${look.tip}"</p>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 9. TAB NAVIGATION
+        // ==========================================
+        function switchTab(tabId) {
+            const views = ['estilista', 'semanal', 'armario', 'disenadores', 'favoritos'];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${v}`);
+                if (btn) btn.classList.remove('active');
+            });
+
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            if (tabId === 'favoritos') renderFavorites();
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 10. INITIALIZATION
+        // ==========================================
+        // 8.5 COLOR STUDIO (PALETAS DE COLOR)
+        // ==========================================
+        const curatedPalettes = [
+            {
+                id: 'pal_earth',
+                title: 'Monocromático & Tonos Tierra',
+                rule: 'Análogos · 60-30-10',
+                swatches: ['#5C3D2E', '#633A26', '#4D563B', '#3B2219'],
+                description: 'Riqueza monocromática en escala de cafés espresso y cacao suavizados con verde oliva. Evoca el lujo silencioso y la sofisticación táctil.',
+                explanation: '60% Pantalón café Old Navy, 30% Chaquetas bomber de cuero café (G III y ANA) como capas intercambiables, y 10% de acento en Botas Harley-Davidson o Zapatillas verde oliva/beige.',
+                itemIds: ['bot_brown_pants', 'outer_bomber_giii', 'outer_bomber_ana', 'foot_harley_boots', 'foot_olive_sneakers', 'top_basic_black']
+            },
+            {
+                id: 'pal_cool_warm',
+                title: 'Contraste Frío-Cálido',
+                rule: 'Complementarios · Balance Térmico',
+                swatches: ['#B2EBF2', '#5C3D2E', '#4C719C', '#4D563B'],
+                description: 'El frescor luminoso del celeste/agua frente a la calidez profunda del café tierra y la solidez del denim azul.',
+                explanation: 'El azul celeste de la camisa micropunto aporta luz al rostro y equilibra la densidad del pantalón café o el jean recto, cerrando con zapatillas oliva/beige o botas café.',
+                itemIds: ['top_shirt_sky', 'bot_brown_pants', 'bot_blue_jeans', 'foot_olive_sneakers', 'foot_harley_boots']
+            },
+            {
+                id: 'pal_achromatic',
+                title: 'Acromático Neutro & Topo',
+                rule: 'Neutros Puros · 60-30-10',
+                swatches: ['#FFFFFF', '#9A9081', '#8A8D91', '#141414'],
+                description: 'Un lienzo editorial impecable que une blanco, gris malla, beige/topo y negro con cero saturación estridente.',
+                explanation: '60% Jogger beige/topo Adidas o camisa blanca Zara, 30% Zapatillas grises Reebok o camiseta básica negra, y 10% líneas negras de contraste (Vans o franjas laterales).',
+                itemIds: ['top_shirt_zara', 'top_basic_black', 'bot_adidas_jogger', 'foot_reebok_grey', 'foot_vans_black']
+            },
+            {
+                id: 'pal_red_burgundy',
+                title: 'Acento Rojo & Vino Profundo',
+                rule: 'Complementarios Divididos · Poder Visual',
+                swatches: ['#C81D25', '#6B1D2B', '#141B2D', '#FFFFFF'],
+                description: 'Los rojos y burdeos se elevan al máximo cuando se anclan con azul marino profundo, negro y toques limpios de blanco.',
+                explanation: 'Usa la polo Ferrari (vino/negro) o la polo bicolor roja/marino como punto focal (30%), equilibrado con jean azul recto o jogger topo (60%) y Vans negras (10%).',
+                itemIds: ['top_polo_ferrari', 'top_polo_bicolor', 'top_sweatshirt_tommy', 'bot_blue_jeans', 'foot_vans_black']
+            },
+            {
+                id: 'pal_denim_sport',
+                title: 'Denim Clásico & Deportivo Urbano',
+                rule: 'Tríada Suave · High-Low',
+                swatches: ['#4C719C', '#121C33', '#C41E22', '#8A8D91'],
+                description: 'Reinterpreta el denim recto junto a clásicos deportivos de archivo con un acabado limpio y contemporáneo.',
+                explanation: 'La base azul denim y marino armoniza con los acentos blancos y rojos de la sudadera Tommy, mientras el gris de las Reebok suaviza la transición visual.',
+                itemIds: ['bot_blue_jeans', 'top_sweatshirt_tommy', 'outer_bomber_giii', 'foot_reebok_grey', 'foot_vans_black']
+            }
+        ];
+
+        let selectedColorLabItemId = wardrobe[0].id;
+
+        function renderColorStudio() {
+            // Verify coverage of all 15 items
+            const coveredIds = new Set();
+            curatedPalettes.forEach(p => p.itemIds.forEach(id => coveredIds.add(id)));
+            const badge = document.getElementById('color-coverage-badge');
+            if (badge) {
+                badge.innerHTML = `
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Cobertura: ${coveredIds.size}/${wardrobe.length} prendas (${Math.round((coveredIds.size / wardrobe.length) * 100)}%)</span>
+                `;
+            }
+
+            // Render curated palettes grid
+            const grid = document.getElementById('curated-palettes-grid');
+            if (grid) {
+                grid.innerHTML = curatedPalettes.map(pal => {
+                    const piecesHtml = pal.itemIds.map(id => {
+                        const item = getItem(id);
+                        if (!item) return '';
+                        return `
+                            <div class="flex items-center gap-2.5 p-2 rounded-xl bg-alta-bg border border-alta-border">
+                                ${getGarmentVisual(item, 'w-12 h-12')}
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-xs font-semibold text-alta-ink truncate">${item.shortName}</p>
+                                    <p class="text-[10px] text-alta-muted">${item.brand} · ${item.categoryLabel}</p>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="editorial-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+                            <div class="space-y-4">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div>
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-alta-muted">${pal.rule}</span>
+                                        <h4 class="font-serif text-xl font-semibold text-alta-ink mt-0.5">${pal.title}</h4>
+                                    </div>
+                                    <div class="flex items-center gap-1 shrink-0 pt-1">
+                                        ${pal.swatches.map(c => `<span class="w-5 h-5 rounded-full swatch-ring" style="background-color:${c}" title="${c}"></span>`).join('')}
+                                    </div>
+                                </div>
+                                <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">${pal.description}</p>
+                                <div class="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 text-xs text-neutral-600 leading-relaxed">
+                                    <strong class="text-alta-ink">Aplicación 60-30-10:</strong> ${pal.explanation}
+                                </div>
+                                <div class="space-y-2">
+                                    <span class="text-[10px] font-bold uppercase tracking-widest text-alta-muted">Prendas integradas (${pal.itemIds.length})</span>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        ${piecesHtml}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            renderColorLabSelector();
+            renderColorLabResults(selectedColorLabItemId);
+            lucide.createIcons();
+        }
+
+        function renderColorLabSelector() {
+            const selector = document.getElementById('color-lab-selector');
+            if (!selector) return;
+            selector.innerHTML = wardrobe.map(item => {
+                const isSelected = item.id === selectedColorLabItemId;
+                return `
+                    <button onclick="selectColorLabItem('${item.id}')" class="px-3 py-1.5 rounded-full text-xs font-medium border transition flex items-center gap-2 ${isSelected ? 'bg-alta-ink text-white border-alta-ink shadow-xs' : 'bg-alta-bg text-alta-ink border-alta-border hover:border-black'}">
+                        <span class="w-3 h-3 rounded-full swatch-ring shrink-0" style="background-color:${item.colors[0]}"></span>
+                        <span class="truncate max-w-[160px]">${item.shortName}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectColorLabItem(itemId) {
+            selectedColorLabItemId = itemId;
+            renderColorLabSelector();
+            renderColorLabResults(itemId);
+            lucide.createIcons();
+        }
+
+        function renderColorLabResults(baseId) {
+            const resultsContainer = document.getElementById('color-lab-results');
+            if (!resultsContainer) return;
+            const base = getItem(baseId);
+            if (!base) return;
+
+            // Group complementary categories excluding base category
+            const otherCats = ['Tops', 'Outerwear', 'Bottoms', 'Footwear'].filter(c => c !== base.category);
+            const catLabels = { Tops: 'Superiores', Outerwear: 'Abrigos / Capas', Bottoms: 'Pantalones', Footwear: 'Calzado' };
+
+            const harmonyRules = {
+                top_polo_bicolor: { rule: 'Complementario & Neutro', note: 'El rojo/marino vibra con denim azul o topo y se estabiliza con blanco y negro.' },
+                top_basic_black: { rule: 'Acromático / Base Universal (60-30-10)', note: 'El negro absoluto ancla y realza tonos tierra (café, oliva) y acentos metálicos.' },
+                top_sweatshirt_tommy: { rule: 'Tríada Deportiva Refinada', note: 'Su bloque rojo/marino armoniza con neutros fríos (gris, blanco) y azul denim.' },
+                top_shirt_zara: { rule: 'Contraste Lineal Vertical', note: 'El blanco óptico con línea oscura pide pantalones rectos en café o topo.' },
+                top_shirt_sky: { rule: 'Contraste Frío-Cálido', note: 'El celeste luminoso ilumina los tonos café espresso y verde oliva.' },
+                top_polo_ferrari: { rule: 'Acento Burdeos / Neutro', note: 'El vino profundo se siente de lujo junto a negro, denim azul y cuero café.' },
+                outer_bomber_giii: { rule: 'Monocromático Tierra / Opulent Daywear', note: 'El cuero café espresso unifica capas neutras en negro, blanco y celeste.' },
+                outer_bomber_ana: { rule: 'Quiet Luxury (Tonos Tierra)', note: 'Por sus líneas limpias, armoniza en paleta tonal con café, topo y verde oliva.' },
+                bot_brown_pants: { rule: 'Análogo Cálido (Base 60%)', note: 'El café tierra funciona como nuevo neutro: eleva blanco, celeste, negro y oliva.' },
+                bot_adidas_jogger: { rule: 'Neutro Técnico / High-Low', note: 'El beige/topo con franja negra une con naturalidad el gris, blanco y negro.' },
+                bot_blue_jeans: { rule: 'Base Clásica Universal (60%)', note: 'El azul medio acepta desde cálidos (café, rojo, vino) hasta fríos (celeste, gris).' },
+                foot_olive_sneakers: { rule: 'Análogo Natural', note: 'El verde oliva y beige cierran impecablemente looks en café, celeste y blanco.' },
+                foot_reebok_grey: { rule: 'Neutro Frío Balanceador', note: 'El gris suaviza contrastes fuertes como rojo/marino y prolonga el topo.' },
+                foot_vans_black: { rule: 'Anclaje Acromático (10%)', note: 'La franja blanca y base negra cierran cualquier look con negro, vino o blanco.' },
+                foot_harley_boots: { rule: 'Peso Visual Tierra (10%)', note: 'El cuero café oscuro con hebilla plateada eleva denim azul y pantalones rectos.' }
+            };
+
+            const info = harmonyRules[base.id] || { rule: 'Armonía Neutra 60-30-10', note: 'Equilibra el volumen visual con neutros limpios y un punto de acento.' };
+
+            // Smart pairing picks per other category
+            const suggestedHtml = otherCats.map(cat => {
+                const candidates = wardrobe.filter(i => i.category === cat);
+                // Prefer items that share at least one curated palette with base
+                const ranked = [...candidates].sort((a, b) => {
+                    const aShared = curatedPalettes.filter(p => p.itemIds.includes(base.id) && p.itemIds.includes(a.id)).length;
+                    const bShared = curatedPalettes.filter(p => p.itemIds.includes(base.id) && p.itemIds.includes(b.id)).length;
+                    return bShared - aShared;
+                }).slice(0, 2);
+
+                return `
+                    <div class="space-y-2.5">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-alta-muted">${catLabels[cat]}</span>
+                        <div class="space-y-2">
+                            ${ranked.map(item => `
+                                <div class="flex items-center gap-3 p-2.5 rounded-xl bg-alta-bg border border-alta-border">
+                                    ${getGarmentVisual(item, 'w-14 h-14')}
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-semibold text-alta-ink truncate">${item.shortName}</p>
+                                        <p class="text-[10px] text-alta-muted">${item.brand} · ${item.colorNames}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            resultsContainer.innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-2xl bg-alta-ink text-white">
+                        <div class="flex items-center gap-3.5">
+                            ${getGarmentVisual(base, 'w-14 h-14 bg-white')}
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-300">Pieza Base · ${info.rule}</span>
+                                <h4 class="font-serif text-lg font-medium leading-tight">${base.name}</h4>
+                            </div>
+                        </div>
+                        <p class="text-xs text-neutral-200 max-w-md leading-relaxed">${info.note}</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        ${suggestedHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 9. TAB NAVIGATION
+        // ==========================================
+        function switchTab(tabId) {
+            const views = ['estilista', 'semanal', 'paletas', 'armario', 'disenadores', 'favoritos'];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${v}`);
+                if (btn) btn.classList.remove('active');
+            });
+
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            if (tabId === 'favoritos') renderFavorites();
+            if (tabId === 'paletas') renderColorStudio();
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 10. INITIALIZATION
+        // ==========================================
+        window.onload = function () {
+            updateFavBadges();
+            renderPinnedSummary();
+            renderWardrobe('Todos');
+            renderDesigners();
+            renderColorStudio();
+            generateWeeklyPlan();
+            generateDailyOutfit();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
